@@ -1,146 +1,89 @@
-import React from "react";
-import { motion } from "framer-motion";
-import { FiBriefcase, FiUsers, FiStar, FiBookOpen, FiMapPin } from "react-icons/fi";
+import React, { useRef } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
+import { FiBriefcase, FiStar, FiMapPin } from "react-icons/fi";
 import { useTranslation } from "react-i18next";
-
-const experiences = [
-  {
-    title: "Full-Stack Developer",
-    company: "Ayman Sports Agency (aymansports.com)",
-    period: "2026 – Present",
-    location: "Cairo, Egypt",
-    color: { dot: "bg-emerald-500", glow: "bg-emerald-500/20", text: "text-emerald-400", border: "hover:border-emerald-500/30" },
-    icon: <FiBriefcase size={14} />,
-    points: [
-      "Developed and launched the official FIFA-licensed agency platform — trials booking, team camps, and player & coach directories.",
-      "Built authentication, dashboards and admin workflows backed by Supabase and a custom REST API.",
-      "Implemented multilingual support (EN / AR / FR / ES) with a fully responsive, mobile-first design.",
-    ],
-  },
-  {
-    title: "Co-Founder & Front-End Developer",
-    company: "Senhour El-Baharaya Website",
-    period: "Jan 2022 – Present",
-    location: "Fayoum",
-    color: { dot: "bg-blue-500", glow: "bg-blue-500/20", text: "text-blue-400", border: "hover:border-blue-500/30" },
-    icon: <FiBriefcase size={14} />,
-    points: [
-      "Designed and developed a front-end website with local services (news, shops, craftsmen, medical assistance).",
-      "Built a secure user system with roles: Admin, Moderator, User.",
-    ],
-  },
-  {
-    title: "Founder & Team Leader",
-    company: "El Manhag Team",
-    period: "Nov 2021 – Present",
-    location: "Cairo",
-    color: { dot: "bg-indigo-500", glow: "bg-indigo-500/20", text: "text-indigo-400", border: "hover:border-indigo-500/30" },
-    icon: <FiUsers size={14} />,
-    points: [
-      "Founded and led a student team producing educational content for BIS students.",
-      "Developed and managed the official team website to centralize resources.",
-    ],
-  },
-  {
-    title: "Frontend Developer",
-    company: "Focus Laser Website",
-    period: "Jan 2026 – Mar 2026",
-    location: "Cairo",
-    color: { dot: "bg-sky-500", glow: "bg-sky-500/20", text: "text-sky-400", border: "hover:border-sky-500/30" },
-    icon: <FiBriefcase size={14} />,
-    points: [
-      "Developed the official website using HTML, CSS and JavaScript.",
-      "Translated brand identity into functional, optimized web pages.",
-    ],
-  },
-  {
-    title: "Teaching Assistant (BIS)",
-    company: "El-Abassia Higher Institute",
-    period: "May 2026",
-    location: "Cairo, Egypt",
-    color: { dot: "bg-emerald-500", glow: "bg-emerald-500/20", text: "text-emerald-400", border: "hover:border-emerald-500/30" },
-    icon: <FiBookOpen size={14} />,
-    points: [
-      "Delivered introductory lectures in Programming Fundamentals.",
-      "Supervised examinations ensuring compliance with regulations.",
-    ],
-  },
-];
-
-const activities = [
-  {
-    title: "Team Leader",
-    org: "El Manhag Team",
-    period: "Sep 2023 – Sep 2025",
-    desc: "Led programming & IT skill sessions (HTML, CSS). Supervised members, prepared tasks, and supported students.",
-  },
-  {
-    title: "Project Leader",
-    org: "Enactus New Cairo Academy",
-    period: "Jan 2023 – Sep 2024",
-    desc: "Developed and managed project plans and team initiatives.",
-  },
-  {
-    title: "Member – ET5 Team",
-    org: "IEEE New Cairo Academy",
-    period: "",
-    desc: "Organized programming workshops and attended PR technical sessions (presentation, public speaking, formal writing).",
-  },
-];
-
-const stagger = { hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.1 } } };
-const fadeLeft  = { hidden: { opacity: 0, x: -20 }, visible: { opacity: 1, x: 0, transition: { duration: 0.55 } } };
-const fadeRight = { hidden: { opacity: 0, x:  20 }, visible: { opacity: 1, x: 0, transition: { duration: 0.55 } } };
-const fadeUp    = { hidden: { opacity: 0, y:  18 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5  } } };
+import { fadeUpVariant, cardRevealVariant, dividerDrawVariant, VIEWPORT_CFG, SPRING_SOFT } from "../utils/motion";
 
 function Experience() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const isRtl = i18n.language === "ar";
+  const experiences = t("experience.items", { returnObjects: true }) || [];
+  const activities = t("experience.activities", { returnObjects: true }) || [];
+
+  const timelineRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 78%", "end 65%"],
+  });
+  const lineScaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 28, restDelta: 0.001 });
 
   return (
-    <section id="experience" className="py-28 bg-[var(--bg)] relative overflow-hidden transition-colors duration-300">
-
-      {/* ambient */}
-      <div className="pointer-events-none absolute top-0 left-0 w-[500px] h-[500px] bg-indigo-600/6 rounded-full blur-[140px]" />
-
-      <div className="container mx-auto px-6 md:px-12 relative z-10">
-
-        {/* Header */}
-        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="mb-16">
-          <span className="section-tag"><FiBriefcase size={10} /> Experience</span>
-          <h2 className="section-heading">{t("experience.title")} <span>{t("experience.highlight")}</span></h2>
-          <div className="accent-line mt-4" />
+    <section id="experience" className="py-24 sm:py-28 bg-[var(--bg)] border-t border-[var(--border)] transition-colors duration-300">
+      <div className="max-w-6xl mx-auto px-6">
+        <motion.div initial="hidden" whileInView="visible" viewport={VIEWPORT_CFG} variants={fadeUpVariant} className="mb-14">
+          <span className="section-eyebrow">04 · {t("experience.tag")}</span>
+          <h2 className="section-title">
+            {t("experience.title")} <span>{t("experience.highlight")}</span>
+          </h2>
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={VIEWPORT_CFG}
+            variants={dividerDrawVariant}
+            style={{ originX: isRtl ? 1 : 0 }}
+            className="lux-divider mt-4"
+          />
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-
-          {/* ── Timeline ── */}
-          <motion.div variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true }}>
-            <h3 className="text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] mb-8 flex items-center gap-2">
-              <FiBriefcase size={12} /> Work Experience
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Left Column: Work Timeline */}
+          <div className="md:col-span-7">
+            <h3 className="text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] mb-6 flex items-center gap-2">
+              <FiBriefcase size={13} style={{ color: "var(--accent)" }} /> {t("experience.workSection")}
             </h3>
-            <div className="relative pl-6 border-l border-[var(--border)] space-y-6">
-              {experiences.map((exp, i) => (
-                <motion.div key={i} variants={fadeLeft} className="relative group">
-                  {/* dot */}
-                  <div className={`absolute -left-[29px] top-4 w-3 h-3 rounded-full ${exp.color.dot} border-2 border-[var(--bg)] shadow-[0_0_8px_2px] ${exp.color.glow} transition-all group-hover:scale-125`} />
 
-                  <div className={`glass-effect ios-card-rounded border border-[var(--border)] ${exp.color.border} p-5 relative overflow-hidden transition-all duration-300 group`}>
-                    <div className="absolute inset-0 bg-gradient-to-r from-white/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                    {/* period + location */}
-                    <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 mb-2">
-                      <span className={`text-xs font-bold uppercase tracking-wider ${exp.color.text}`}>{exp.period}</span>
+            <div ref={timelineRef} className="relative ps-6 space-y-4">
+              <div className="absolute top-5 bottom-5 start-0 w-px bg-[var(--border)]" />
+              <motion.div
+                style={{ scaleY: lineScaleY, originY: 0, background: "linear-gradient(180deg, #10b981, var(--accent))" }}
+                className="absolute top-5 bottom-5 start-0 w-[1.5px]"
+              />
+
+              {experiences.map((exp, i) => (
+                <motion.div
+                  key={i}
+                  custom={i}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={VIEWPORT_CFG}
+                  variants={cardRevealVariant}
+                  whileHover={{ x: isRtl ? -4 : 4 }}
+                  transition={SPRING_SOFT}
+                  className="relative"
+                >
+                  <span
+                    className={`absolute -start-[28.5px] top-5 w-2.5 h-2.5 rounded-full ring-4 ring-[var(--bg)] ${
+                      i === 0 ? "bg-emerald-500" : "bg-[var(--accent)]"
+                    }`}
+                  >
+                    {i === 0 && <span className="absolute inset-0 rounded-full bg-emerald-500 animate-ping opacity-60" />}
+                  </span>
+
+                  <div className="lux-card p-5">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                      <span className="text-xs font-semibold text-[var(--accent)]">{exp.period}</span>
                       {exp.location && (
-                        <span className="flex items-center gap-1 text-[10px] text-[var(--text-muted)]">
-                          <FiMapPin size={9} /> {exp.location}
+                        <span className="inline-flex items-center gap-1 text-[11px] text-[var(--text-muted)]">
+                          <FiMapPin size={10} /> {exp.location}
                         </span>
                       )}
                     </div>
-                    <h4 className="relative z-10 text-sm font-bold text-[var(--text)] mb-0.5">{exp.title}</h4>
-                    <p className={`relative z-10 text-xs font-semibold ${exp.color.text} mb-3`}>{exp.company}</p>
-                    <ul className="relative z-10 space-y-1.5">
-                      {exp.points.map((pt, pi) => (
-                        <li key={pi} className="flex items-start gap-2 text-[var(--text-muted)] text-xs leading-relaxed">
-                          <span className={`mt-1.5 w-1 h-1 rounded-full ${exp.color.dot} flex-shrink-0`} />
+                    <h4 className="text-[15px] font-bold text-[var(--text)] leading-snug">{exp.title}</h4>
+                    <p className="text-xs font-semibold text-[var(--text-soft)] mt-0.5 mb-2.5">{exp.company}</p>
+                    <ul className="space-y-1">
+                      {(exp.points || []).map((pt, pi) => (
+                        <li key={pi} className="flex items-start gap-2 text-xs text-[var(--text-muted)] leading-relaxed">
+                          <span className="mt-1.5 w-1 h-1 rounded-full bg-[var(--accent)] flex-shrink-0" />
                           {pt}
                         </li>
                       ))}
@@ -149,30 +92,43 @@ function Experience() {
                 </motion.div>
               ))}
             </div>
-          </motion.div>
+          </div>
 
-          {/* ── Activities ── */}
-          <motion.div variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true }}>
-            <h3 className="text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] mb-8 flex items-center gap-2">
-              <FiStar size={12} /> {t("experience.extracurricular")}
+          {/* Right Column: Extracurricular & Leadership (Sticky alongside Work Experience) */}
+          <div className="md:col-span-5 md:sticky md:top-24">
+            <h3 className="text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] mb-6 flex items-center gap-2">
+              <FiStar size={13} style={{ color: "var(--accent)" }} /> {t("experience.extracurricular")}
             </h3>
+
             <div className="space-y-4">
               {activities.map((act, i) => (
-                <motion.div key={i} variants={fadeRight}
-                  whileHover={{ x: 4 }}
-                  className="glass-effect ios-card-rounded border border-[var(--border)] hover:border-indigo-500/30 p-5 group relative overflow-hidden transition-all duration-300">
-                  <div className="absolute inset-0 bg-gradient-to-r from-indigo-600/4 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                  <div className="relative z-10 flex items-start justify-between gap-3 mb-1">
-                    <h4 className="text-sm font-bold text-[var(--text)] group-hover:text-indigo-400 transition-colors">{act.title}</h4>
-                    {act.period && <span className="text-[10px] text-indigo-400 font-semibold flex-shrink-0">{act.period}</span>}
+                <motion.div
+                  key={i}
+                  custom={i}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={VIEWPORT_CFG}
+                  variants={cardRevealVariant}
+                  whileHover={{ y: -4, scale: 1.01 }}
+                  transition={SPRING_SOFT}
+                  className="lux-card p-5"
+                >
+                  <div className="flex items-start justify-between gap-3 mb-1">
+                    <h4 className="text-sm font-bold text-[var(--text)]">{act.title}</h4>
+                    {act.period && (
+                      <span className="text-[11px] font-medium text-[var(--text-muted)] flex-shrink-0">
+                        {act.period}
+                      </span>
+                    )}
                   </div>
-                  <p className="relative z-10 text-indigo-400 text-xs font-semibold mb-2">{act.org}</p>
-                  <p className="relative z-10 text-[var(--text-muted)] text-xs leading-relaxed">{act.desc}</p>
+                  <p className="text-xs font-semibold mb-2" style={{ color: "var(--accent)" }}>
+                    {act.org}
+                  </p>
+                  <p className="text-xs text-[var(--text-muted)] leading-relaxed">{act.desc}</p>
                 </motion.div>
               ))}
             </div>
-          </motion.div>
-
+          </div>
         </div>
       </div>
     </section>

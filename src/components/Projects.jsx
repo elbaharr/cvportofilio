@@ -1,126 +1,147 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { FiExternalLink, FiCode } from "react-icons/fi";
-import sanhour   from "/sanhour.png";
-import elmanhag  from "/elmanhag.png";
-import foucs     from "/foucs.png";
-import ayman     from "/ayman.png";
+import { FiArrowUpRight } from "react-icons/fi";
 import { useTranslation } from "react-i18next";
-
-const projects = [
-  {
-    image: ayman,
-    title: "Ayman Sports Agency",
-    role: "Full-Stack Developer",
-    desc: "FIFA-licensed football agency platform (aymansports.com). Trials & showcases booking, team camps, player & coach profiles, custom package requests and a complete auth system.",
-    link: "https://aymansports.com/",
-    tags: ["Full Stack", "Supabase", "REST API", "4 Languages"],
-    accent: "from-emerald-600/20 to-teal-600/10",
-    border: "hover:border-emerald-500/30",
-    tag_color: "text-emerald-300 bg-emerald-500/10 border-emerald-500/20",
-  },
-  {
-    image: foucs,
-    title: "Focus Laser Platform",
-    role: "Frontend Developer",
-    desc: "Industrial machine management platform (Laser/Fiber). Dynamic product catalog, user dashboard for quotes & support, admin panel with Supabase integration.",
-    link: "https://focus-laser-front.vercel.app/",
-    tags: ["HTML/CSS", "JavaScript", "Supabase", "Bootstrap"],
-    accent: "from-blue-600/20 to-indigo-600/10",
-    border: "hover:border-blue-500/30",
-    tag_color: "text-blue-300 bg-blue-500/10 border-blue-500/20",
-  },
-  {
-    image: sanhour,
-    title: "Senhour El-Baharaya",
-    role: "Co-Founder & Lead Front-End",
-    desc: "Comprehensive local services platform for Senhour village — news, shops, craftsmen, and medical assistance with a multi-role user system.",
-    link: "https://sanhour.elbahar.top/",
-    tags: ["React", "Tailwind", "User Roles"],
-    accent: "from-indigo-600/20 to-violet-600/10",
-    border: "hover:border-indigo-500/30",
-    tag_color: "text-indigo-300 bg-indigo-500/10 border-indigo-500/20",
-  },
-  {
-    image: elmanhag,
-    title: "El Manhag Team Platform",
-    role: "Founder & Team Leader",
-    desc: "Educational platform for Business Information Systems students, centralizing lectures, summaries, and revision sessions.",
-    link: "https://elmanhag.com/",
-    tags: ["Leadership", "Web Dev", "Education"],
-    accent: "from-violet-600/20 to-purple-600/10",
-    border: "hover:border-violet-500/30",
-    tag_color: "text-violet-300 bg-violet-500/10 border-violet-500/20",
-  },
-];
-
-const stagger = { hidden:{opacity:0}, visible:{opacity:1,transition:{staggerChildren:0.12}} };
-const fadeUp  = { hidden:{opacity:0,y:24}, visible:{opacity:1,y:0,transition:{duration:0.6}} };
+import TiltFrame from "./TiltFrame";
+import { PROJECTS_META } from "../data/portfolioData";
+import {
+  fadeUpVariant,
+  cardRevealVariant,
+  dividerDrawVariant,
+  chipStaggerContainer,
+  chipItemVariant,
+  VIEWPORT_CFG,
+  SPRING_SOFT,
+} from "../utils/motion";
 
 function Projects() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const isRtl = i18n.language === "ar";
+  const translatedItems = t("projects.items", { returnObjects: true }) || [];
 
   return (
-    <section id="projects" className="py-28 bg-[var(--bg-2)] relative overflow-hidden transition-colors duration-300">
-
-      {/* ambient */}
-      <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-64 bg-indigo-600/6 rounded-full blur-[100px]" />
-
-      <div className="container mx-auto px-6 md:px-12 relative z-10">
-
-        {/* Header */}
-        <motion.div initial="hidden" whileInView="visible" viewport={{once:true}} variants={fadeUp} className="mb-16">
-          <span className="section-tag"><FiCode size={10}/> Projects</span>
-          <h2 className="section-heading">{t("projects.title")} <span>{t("projects.highlight")}</span></h2>
-          <div className="accent-line mt-4" />
+    <section id="projects" className="py-24 sm:py-28 bg-[var(--bg)] border-t border-[var(--border)] transition-colors duration-300">
+      <div className="max-w-6xl mx-auto px-6">
+        <motion.div initial="hidden" whileInView="visible" viewport={VIEWPORT_CFG} variants={fadeUpVariant} className="mb-14">
+          <span className="section-eyebrow">02 · {t("projects.tag")}</span>
+          <h2 className="section-title">
+            {t("projects.title")} <span>{t("projects.highlight")}</span>
+          </h2>
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={VIEWPORT_CFG}
+            variants={dividerDrawVariant}
+            style={{ originX: isRtl ? 1 : 0 }}
+            className="lux-divider mt-4"
+          />
         </motion.div>
 
-        <motion.div variants={stagger} initial="hidden" whileInView="visible" viewport={{once:true}}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projects.map((p, i) => (
-            <motion.article key={i} variants={fadeUp}
-              whileHover={{ y: -8 }}
-              className={`group glass-effect ios-card-rounded border border-[var(--border)] ${p.border} overflow-hidden flex flex-col transition-all duration-300`}>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
+          {PROJECTS_META.map((meta, i) => {
+            const item = translatedItems[i] || {};
+            const domain = meta.link.replace(/^https?:\/\//, "").replace(/\/$/, "");
+            return (
+              <motion.article
+                key={meta.id}
+                custom={i}
+                initial="hidden"
+                whileInView="visible"
+                viewport={VIEWPORT_CFG}
+                variants={cardRevealVariant}
+                whileHover={{ y: -6 }}
+                transition={SPRING_SOFT}
+                className="flex"
+              >
+                <TiltFrame maxTilt={2.6} className="lux-card overflow-hidden flex flex-col group h-full w-full">
+                  {/* Minimal browser frame header */}
+                  <div className="px-4 py-2.5 border-b border-[var(--border)] bg-[var(--surface-2)] flex items-center justify-between gap-3" dir="ltr">
+                    <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-1.5">
+                        <span className="w-2.5 h-2.5 rounded-full bg-[var(--text-muted)]/30 group-hover:bg-rose-400/80 transition-colors" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-[var(--text-muted)]/30 group-hover:bg-amber-400/80 transition-colors" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-[var(--text-muted)]/30 group-hover:bg-emerald-500/80 transition-colors" />
+                      </div>
+                      <span className="text-[10px] font-bold tracking-widest opacity-65" style={{ color: "var(--accent)" }}>
+                        0{i + 1}
+                      </span>
+                    </div>
+                    <span className="text-[11px] font-medium text-[var(--text-muted)] truncate">{domain}</span>
+                    <a
+                      href={meta.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={item.title}
+                      className="text-[var(--text-muted)] hover:text-[var(--text)] transition-colors"
+                    >
+                      <FiArrowUpRight size={14} />
+                    </a>
+                  </div>
 
-              {/* Image */}
-              <div className="relative h-48 overflow-hidden">
-                <div className={`absolute inset-0 bg-gradient-to-b ${p.accent} z-10`} />
-                <img src={p.image} alt={p.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                {/* hover overlay */}
-                <div className="absolute inset-0 z-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                  style={{background:"rgba(3,7,18,0.55)", backdropFilter:"blur(4px)"}}>
-                  <a href={p.link} target="_blank"
-                    className="w-12 h-12 bg-white text-[var(--bg)] rounded-full flex items-center justify-center shadow-xl hover:scale-110 transition-transform">
-                    <FiExternalLink size={20}/>
-                  </a>
-                </div>
-              </div>
-
-              {/* Body */}
-              <div className="p-6 flex flex-col flex-grow">
-                {/* Tags */}
-                <div className="flex flex-wrap gap-1.5 mb-4">
-                  {p.tags.map((tag, j) => (
-                    <span key={j} className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${p.tag_color}`}>
-                      {tag}
+                  {/* Screenshot with hover sheen + floating live pill */}
+                  <a
+                    href={meta.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="relative aspect-[16/10] overflow-hidden block"
+                    style={{ backgroundColor: "var(--frame-bg)" }}
+                  >
+                    <img
+                      src={meta.image}
+                      alt={item.title}
+                      className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    />
+                    <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out bg-gradient-to-r from-transparent via-white/18 to-transparent pointer-events-none" />
+                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300" />
+                    <span className="absolute bottom-3 end-3 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-white/20 text-white text-[11px] font-bold opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 shadow-xl">
+                      {t("projects.viewProject")} <FiArrowUpRight size={12} />
                     </span>
-                  ))}
-                </div>
+                  </a>
 
-                <h3 className="text-base font-bold text-[var(--text)] mb-1">{p.title}</h3>
-                <p className="text-indigo-400 text-xs font-semibold mb-3">{p.role}</p>
-                <p className="text-[var(--text-muted)] text-xs leading-relaxed flex-grow">{p.desc}</p>
+                  {/* Details */}
+                  <div className="p-6 sm:p-7 flex flex-col flex-grow">
+                    <p className="text-xs font-semibold mb-1.5" style={{ color: "var(--accent)" }}>
+                      {item.role}
+                    </p>
+                    <h3 className="text-lg font-bold text-[var(--text)] mb-2.5">{item.title}</h3>
+                    <p className="text-[var(--text-muted)] text-sm leading-relaxed flex-grow">
+                      {item.desc}
+                    </p>
 
-                <a href={p.link} target="_blank"
-                  className="mt-5 flex items-center gap-2 text-xs font-bold text-[var(--text-muted)] hover:text-indigo-400 transition-colors group/link">
-                  {t("projects.viewProject")}
-                  <FiExternalLink size={12} className="group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform"/>
-                </a>
-              </div>
-            </motion.article>
-          ))}
-        </motion.div>
+                    <motion.div
+                      variants={chipStaggerContainer}
+                      initial="hidden"
+                      whileInView="visible"
+                      viewport={VIEWPORT_CFG}
+                      className="flex flex-wrap gap-1.5 mt-5 pt-4 border-t border-[var(--border)]"
+                    >
+                      {(item.tags || []).map((tag, j) => (
+                        <motion.span
+                          key={j}
+                          variants={chipItemVariant}
+                          whileHover={{ y: -2 }}
+                          className="lux-chip text-[11px]"
+                        >
+                          {tag}
+                        </motion.span>
+                      ))}
+                    </motion.div>
+
+                    <a
+                      href={meta.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[var(--text)] hover:text-[var(--accent)] transition-colors w-fit group/link"
+                    >
+                      {t("projects.viewProject")}
+                      <FiArrowUpRight size={14} className="transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+                    </a>
+                  </div>
+                </TiltFrame>
+              </motion.article>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

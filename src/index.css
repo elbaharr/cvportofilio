@@ -1,50 +1,52 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap');
 @import "tailwindcss";
 
-/* ─── Design Tokens ───────────────────────────────── */
+/* ─── Luxury Obsidian (Dark) & Warm Ivory (Light) Tokens ──── */
 :root {
-  --bg:          #030712;
-  --bg-2:        #0a0f1e;
-  --surface:     rgba(15, 23, 42, 0.7);
-  --surface-2:   rgba(30, 41, 59, 0.5);
-  --border:      rgba(148, 163, 184, 0.1);
-  --border-hover:rgba(99, 102, 241, 0.4);
-  --text:        #f1f5f9;
-  --text-muted:  #64748b;
-  --text-soft:   #94a3b8;
-  --accent:      #6366f1;
-  --accent-2:    #3b82f6;
-  --glow:        rgba(99, 102, 241, 0.15);
-  --shadow-card: 0 4px 24px rgba(0,0,0,0.4), 0 1px 2px rgba(0,0,0,0.3);
-
-  /* legacy aliases so old code keeps working */
-  --bg-color:    var(--bg);
-  --text-main:   var(--text);
-  --card-bg:     var(--surface);
-  --border-color:var(--border);
-  --shadow:      var(--shadow-card);
+  --bg:             #08080a;
+  --bg-2:           #0e0e12;
+  --surface:        rgba(18, 18, 24, 0.76);
+  --surface-2:      rgba(28, 28, 36, 0.72);
+  --border:         rgba(255, 255, 255, 0.085);
+  --border-hover:   rgba(214, 184, 141, 0.44);
+  --text:           #f5f5f7;
+  --text-muted:     #a1a1aa;
+  --text-soft:      #d4d4d8;
+  --accent:         #d6b88d;
+  --accent-soft:    rgba(214, 184, 141, 0.12);
+  --accent-line:    rgba(214, 184, 141, 0.34);
+  --emerald-text:   #34d399;
+  --emerald-bg:     rgba(16, 185, 129, 0.12);
+  --emerald-border: rgba(16, 185, 129, 0.28);
+  --shadow-card:    0 12px 42px -12px rgba(0, 0, 0, 0.65);
+  --shadow-card-hover: 0 20px 54px -14px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(214, 184, 141, 0.16);
+  --nav-bg:         rgba(12, 12, 16, 0.82);
+  --nav-shadow:     0 12px 40px rgba(0, 0, 0, 0.34);
+  --hero-glow:      radial-gradient(circle, rgba(214,184,141,0.18) 0%, rgba(255,255,255,0.03) 50%, transparent 100%);
+  --frame-bg:       rgba(0, 0, 0, 0.45);
 }
 
 .light {
-  --bg:          #f8fafc;
-  --bg-2:        #f1f5f9;
-  --surface:     rgba(255,255,255,0.8);
-  --surface-2:   rgba(241,245,249,0.9);
-  --border:      rgba(100,116,139,0.15);
-  --border-hover:rgba(99,102,241,0.35);
-  --text:        #0f172a;
-  --text-muted:  #475569;
-  --text-soft:   #64748b;
-  --accent:      #6366f1;
-  --accent-2:    #3b82f6;
-  --glow:        rgba(99,102,241,0.08);
-  --shadow-card: 0 4px 24px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
-
-  --bg-color:    var(--bg);
-  --text-main:   var(--text);
-  --card-bg:     var(--surface);
-  --border-color:var(--border);
-  --shadow:      var(--shadow-card);
+  --bg:             #fbfaf7;
+  --bg-2:           #f3f1ec;
+  --surface:        rgba(255, 255, 255, 0.94);
+  --surface-2:      #f6f4ef;
+  --border:         rgba(20, 20, 26, 0.085);
+  --border-hover:   rgba(148, 96, 32, 0.38);
+  --text:           #121216;
+  --text-muted:     #52525c;
+  --text-soft:      #27272e;
+  --accent:         #96601e;
+  --accent-soft:    rgba(150, 96, 30, 0.1);
+  --accent-line:    rgba(150, 96, 30, 0.3);
+  --emerald-text:   #047857;
+  --emerald-bg:     rgba(5, 150, 105, 0.1);
+  --emerald-border: rgba(5, 150, 105, 0.28);
+  --shadow-card:    0 2px 6px rgba(18, 18, 24, 0.03), 0 14px 36px -14px rgba(18, 18, 24, 0.09);
+  --shadow-card-hover: 0 6px 16px rgba(18, 18, 24, 0.06), 0 22px 48px -16px rgba(150, 96, 30, 0.16);
+  --nav-bg:         rgba(255, 255, 255, 0.88);
+  --nav-shadow:     0 10px 32px -8px rgba(18, 18, 24, 0.1);
+  --hero-glow:      radial-gradient(circle, rgba(180, 130, 62, 0.16) 0%, rgba(214, 184, 141, 0.07) 52%, transparent 100%);
+  --frame-bg:       #e8e5de;
 }
 
 /* ─── Base ────────────────────────────────────────── */
@@ -54,124 +56,137 @@ html {
   scroll-behavior: smooth;
   background-color: var(--bg);
   color: var(--text);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter Tight', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: background-color 0.35s ease, color 0.35s ease;
 }
 
 html[dir="rtl"] {
-  font-family: 'Tajawal', sans-serif;
+  font-family: 'Tajawal', 'Plus Jakarta Sans', sans-serif;
 }
 
-/* ─── Glass Card ──────────────────────────────────── */
-.glass-effect {
+/* ─── Luxury Card Surface ─────────────────────────── */
+.lux-card {
   background: var(--surface);
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
   box-shadow: var(--shadow-card);
-  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  transition: border-color 0.32s ease, box-shadow 0.32s ease, background-color 0.32s ease;
 }
 
-.glass-effect:hover {
-  box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 0 1px var(--border-hover);
+.lux-card:hover {
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-card-hover);
 }
 
-/* ─── Rounded helpers ─────────────────────────────── */
-.ios-rounded      { border-radius: 1.5rem; }
-.ios-card-rounded { border-radius: 1.25rem; }
+/* ─── Semantic Adaptive Badges ─────────────────────── */
+.lux-emerald-badge {
+  color: var(--emerald-text);
+  background: var(--emerald-bg);
+  border: 1px solid var(--emerald-border);
+}
 
-/* ─── Section divider ─────────────────────────────── */
-.section-tag {
+/* ─── Section Eyebrow & Display Heading ───────────── */
+.section-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 0.7rem;
+  gap: 0.55rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--accent);
-  background: rgba(99,102,241,0.1);
-  border: 1px solid rgba(99,102,241,0.2);
-  padding: 0.35rem 0.9rem;
-  border-radius: 9999px;
-  margin-bottom: 1rem;
+  margin-bottom: 0.85rem;
 }
 
-/* ─── Section heading ─────────────────────────────── */
-.section-heading {
-  font-size: clamp(2rem, 5vw, 3.2rem);
-  font-weight: 900;
-  line-height: 1.1;
+html[dir="rtl"] .section-eyebrow {
+  letter-spacing: 0.04em;
+}
+
+.section-title {
+  font-family: 'Inter Tight', 'Tajawal', sans-serif;
+  font-size: clamp(2rem, 4.4vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.08;
   letter-spacing: -0.03em;
   color: var(--text);
 }
 
-.section-heading span {
-  background: linear-gradient(135deg, #6366f1, #3b82f6);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+html[dir="rtl"] .section-title {
+  letter-spacing: -0.01em;
+  line-height: 1.2;
 }
 
-/* ─── Underline accent ────────────────────────────── */
-.accent-line {
-  width: 3rem;
-  height: 3px;
-  background: linear-gradient(90deg, #6366f1, #3b82f6);
+.section-title span {
+  color: var(--accent);
+}
+
+/* ─── Minimal Hairline Rule ───────────────────────── */
+.lux-divider {
+  width: 3.75rem;
+  height: 2px;
   border-radius: 9999px;
+  background: linear-gradient(90deg, var(--accent), transparent);
 }
 
-/* ─── Skill tag ───────────────────────────────────── */
-.skill-tag {
+html[dir="rtl"] .lux-divider {
+  background: linear-gradient(270deg, var(--accent), transparent);
+}
+
+/* ─── Subtle Chip ─────────────────────────────────── */
+.lux-chip {
   display: inline-flex;
   align-items: center;
-  padding: 0.3rem 0.75rem;
-  border-radius: 0.5rem;
-  font-size: 0.72rem;
-  font-weight: 600;
-  border: 1px solid;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-.skill-tag:hover { transform: translateY(-2px); }
-
-/* ─── Animations ──────────────────────────────────── */
-@keyframes gradient-x {
-  0%, 100% { background-position: 0% 50%;   }
-  50%       { background-position: 100% 50%; }
-}
-.animate-gradient-x {
-  background-size: 200% 200%;
-  animation: gradient-x 5s ease infinite;
+  padding: 0.35rem 0.78rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-soft);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0px);  }
-  50%       { transform: translateY(-8px); }
-}
-.animate-float { animation: float 4s ease-in-out infinite; }
-
-@keyframes shimmer {
-  0%   { transform: translateX(-100%); }
-  100% { transform: translateX(300%);  }
+.lux-chip:hover {
+  border-color: var(--border-hover);
+  color: var(--text);
 }
 
-@keyframes pulse-dot {
-  0%, 100% { opacity: 1;   transform: scale(1);   }
-  50%       { opacity: 0.5; transform: scale(1.4); }
+/* ─── Smooth Infinite Stack Ticker ────────────────── */
+@keyframes marquee-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
-/* ─── Scroll bar ──────────────────────────────────── */
+.lux-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 32s linear infinite;
+}
+
+.lux-marquee:hover .lux-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lux-marquee-track {
+    animation: none;
+  }
+}
+
+/* ─── Scrollbar & Selection ───────────────────────── */
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb {
-  background: rgba(99,102,241,0.4);
+  background: var(--accent-line);
   border-radius: 9999px;
 }
-::-webkit-scrollbar-thumb:hover { background: rgba(99,102,241,0.7); }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 
-/* ─── Selection ───────────────────────────────────── */
 ::selection {
-  background: rgba(99,102,241,0.3);
-  color: #e0e7ff;
+  background: var(--accent-soft);
+  color: var(--text);
 }

@@ -2,30 +2,60 @@ import React, { useState, useEffect } from "react";
 import { FiMenu, FiX, FiSun, FiMoon } from "react-icons/fi";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
+import { LUX_EASE, SPRING_SOFT } from "../utils/motion";
+
+const SECTION_IDS = ["home", "about", "projects", "skills", "experience", "contact"];
 
 function Navbar() {
   const { t, i18n } = useTranslation();
-  const [isOpen,    setIsOpen]    = useState(false);
-  const [scrolled,  setScrolled]  = useState(false);
-  const [dark,      setDark]      = useState(true);
-  const [lang,      setLang]      = useState(i18n.language);
+  const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [dark, setDark] = useState(true);
+  const [lang, setLang] = useState(i18n.language);
+  const [activeId, setActiveId] = useState("home");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll);
+    const onScroll = () => setScrolled(window.scrollY > 30);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveId(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: "-38% 0px -50% 0px", threshold: 0.01 }
+    );
+
+    SECTION_IDS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
     document.documentElement.classList.toggle("light", !dark);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", dark ? "#08080a" : "#fbfaf7");
   }, [dark]);
 
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [isOpen]);
 
   useEffect(() => {
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.documentElement.lang = lang;
   }, [lang]);
 
   const toggleLang = () => {
@@ -36,95 +66,169 @@ function Navbar() {
   };
 
   const links = [
-    { name: t("navbar.home"),       href: "#home"       },
-    { name: t("navbar.about"),      href: "#about"      },
-    { name: t("navbar.skills"),     href: "#skills"     },
-    { name: t("navbar.projects"),   href: "#projects"   },
-    { name: t("navbar.experience"), href: "#experience" },
+    { id: "about", name: t("navbar.about"), href: "#about" },
+    { id: "projects", name: t("navbar.projects"), href: "#projects" },
+    { id: "skills", name: t("navbar.skills"), href: "#skills" },
+    { id: "experience", name: t("navbar.experience"), href: "#experience" },
   ];
 
   return (
     <>
-      <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? "glass-effect border-b border-[var(--border)] py-3"
-          : "bg-transparent py-5"
-      }`}>
-        <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
-
-          {/* Logo */}
-          <motion.a href="#home" initial={{opacity:0,x:-20}} animate={{opacity:1,x:0}}
-            className="text-xl font-black tracking-tighter text-[var(--text)]">
-            ELBAHAR<span className="text-indigo-500">.</span>
+      <motion.header
+        initial={{ opacity: 0, y: -18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.65, ease: LUX_EASE }}
+        className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 pt-4 pointer-events-none"
+      >
+        <div
+          className={`max-w-6xl mx-auto px-5 sm:px-6 py-2.5 rounded-2xl flex items-center justify-between pointer-events-auto transition-all duration-300 ${
+            scrolled ? "border border-[var(--border)]" : "border border-transparent bg-transparent"
+          }`}
+          style={
+            scrolled
+              ? {
+                  background: "var(--nav-bg)",
+                  boxShadow: "var(--nav-shadow)",
+                  backdropFilter: "blur(20px) saturate(150%)",
+                  WebkitBackdropFilter: "blur(20px) saturate(150%)",
+                }
+              : undefined
+          }
+        >
+          <motion.a
+            href="#home"
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
+            className="text-lg sm:text-xl font-extrabold tracking-tight text-[var(--text)]"
+            dir="ltr"
+          >
+            ELBAHAR<span style={{ color: "var(--accent)" }}>.</span>
           </motion.a>
 
-          {/* Desktop nav */}
           <nav className="hidden md:flex items-center gap-1">
-            {links.map((link, i) => (
-              <motion.a key={i} href={link.href}
-                initial={{opacity:0,y:-8}} animate={{opacity:1,y:0}} transition={{delay: i * 0.07}}
-                className="relative px-4 py-2 text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)] hover:text-[var(--text)] rounded-lg hover:bg-white/5 transition-all group">
-                {link.name}
-                <span className="absolute bottom-1 left-4 right-4 h-px bg-indigo-500 scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
-              </motion.a>
-            ))}
+            {links.map((link) => {
+              const isActive = activeId === link.id;
+              return (
+                <a
+                  key={link.id}
+                  href={link.href}
+                  className={`relative px-4 py-2 text-xs font-semibold tracking-wide rounded-xl transition-colors ${
+                    isActive ? "text-[var(--text)]" : "text-[var(--text-muted)] hover:text-[var(--text)]"
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-active-pill"
+                      transition={SPRING_SOFT}
+                      className="absolute inset-0 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] -z-10"
+                    />
+                  )}
+                  {link.name}
+                </a>
+              );
+            })}
           </nav>
 
-          {/* Controls */}
           <div className="hidden md:flex items-center gap-2">
-            <button onClick={toggleLang}
-              className="px-3 py-1.5 text-xs font-bold rounded-lg text-indigo-400 border border-indigo-500/25 hover:bg-indigo-500/10 transition-all">
-              {lang === "en" ? "ع" : "En"}
-            </button>
-            <button onClick={() => setDark(!dark)}
-              className="w-9 h-9 flex items-center justify-center rounded-lg text-[var(--text-muted)] hover:text-[var(--text)] border border-[var(--border)] hover:border-[var(--border-hover)] hover:bg-white/5 transition-all">
-              {dark ? <FiSun size={16}/> : <FiMoon size={16}/>}
-            </button>
-            <a href="#contact"
-              className="px-5 py-2 text-xs font-bold rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white transition-all shadow-[0_0_16px_rgba(99,102,241,0.3)] hover:shadow-[0_0_24px_rgba(99,102,241,0.45)]">
+            <motion.button
+              type="button"
+              onClick={toggleLang}
+              whileHover={{ y: -1 }}
+              whileTap={{ scale: 0.94 }}
+              className="px-3 py-2 text-xs font-bold rounded-xl text-[var(--text-soft)] hover:text-[var(--text)] bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--border-hover)] transition-colors cursor-pointer"
+            >
+              {lang === "en" ? "ع" : "EN"}
+            </motion.button>
+            <motion.button
+              type="button"
+              onClick={() => setDark(!dark)}
+              whileHover={{ y: -1 }}
+              whileTap={{ scale: 0.9 }}
+              aria-label="Toggle theme"
+              className="w-9 h-9 flex items-center justify-center rounded-xl text-[var(--text-muted)] hover:text-[var(--text)] bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--border-hover)] transition-colors cursor-pointer overflow-hidden"
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={dark ? "sun" : "moon"}
+                  initial={{ opacity: 0, rotate: -65, scale: 0.6 }}
+                  animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                  exit={{ opacity: 0, rotate: 65, scale: 0.6 }}
+                  transition={{ duration: 0.22 }}
+                  className="inline-flex"
+                >
+                  {dark ? <FiSun size={15} /> : <FiMoon size={15} />}
+                </motion.span>
+              </AnimatePresence>
+            </motion.button>
+            <motion.a
+              href="#contact"
+              whileHover={{ y: -1, scale: 1.02 }}
+              whileTap={{ scale: 0.96 }}
+              className="ms-1 px-5 py-2.5 text-xs font-bold rounded-xl bg-[var(--text)] text-[var(--bg)] hover:opacity-90 transition-opacity shadow-sm"
+            >
               {t("navbar.contact")}
-            </a>
+            </motion.a>
           </div>
 
-          {/* Mobile controls */}
           <div className="flex md:hidden items-center gap-2">
-            <button onClick={toggleLang}
-              className="px-3 py-1.5 text-xs font-bold rounded-lg text-indigo-400 border border-indigo-500/25">
-              {lang === "en" ? "ع" : "En"}
+            <button
+              type="button"
+              onClick={toggleLang}
+              className="px-3 py-2 text-xs font-bold rounded-xl text-[var(--text-soft)] bg-[var(--surface)] border border-[var(--border)] cursor-pointer"
+            >
+              {lang === "en" ? "ع" : "EN"}
             </button>
-            <button onClick={() => setDark(!dark)}
-              className="w-9 h-9 flex items-center justify-center rounded-lg text-[var(--text-muted)] border border-[var(--border)]">
-              {dark ? <FiSun size={16}/> : <FiMoon size={16}/>}
+            <button
+              type="button"
+              onClick={() => setDark(!dark)}
+              aria-label="Toggle theme"
+              className="w-9 h-9 flex items-center justify-center rounded-xl text-[var(--text-muted)] bg-[var(--surface)] border border-[var(--border)] cursor-pointer"
+            >
+              {dark ? <FiSun size={15} /> : <FiMoon size={15} />}
             </button>
-            <button onClick={() => setIsOpen(!isOpen)}
-              className="w-9 h-9 flex items-center justify-center rounded-lg text-[var(--text)] border border-[var(--border)] hover:bg-white/5 transition-all">
-              {isOpen ? <FiX size={18}/> : <FiMenu size={18}/>}
+            <button
+              type="button"
+              onClick={() => setIsOpen(!isOpen)}
+              aria-label="Toggle menu"
+              className="w-9 h-9 flex items-center justify-center rounded-xl text-[var(--text)] bg-[var(--surface)] border border-[var(--border)] cursor-pointer"
+            >
+              {isOpen ? <FiX size={17} /> : <FiMenu size={17} />}
             </button>
           </div>
-
         </div>
-      </header>
+      </motion.header>
 
-      {/* Mobile menu */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}}
-            className="fixed inset-0 z-40 md:hidden"
-            style={{background:"rgba(3,7,18,0.97)", backdropFilter:"blur(20px)"}}>
-            <div className="flex flex-col items-center justify-center h-full gap-6">
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-40 md:hidden bg-[var(--bg)]/95 backdrop-blur-2xl"
+          >
+            <div className="flex flex-col items-center justify-center h-full gap-6 px-6">
               {links.map((link, i) => (
-                <motion.a key={i} href={link.href}
-                  initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:i*0.06}}
-                  onClick={()=>setIsOpen(false)}
-                  className="text-2xl font-bold text-[var(--text)] hover:text-indigo-400 transition-colors tracking-tight">
+                <motion.a
+                  key={link.id}
+                  href={link.href}
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: i * 0.06, ease: LUX_EASE }}
+                  onClick={() => setIsOpen(false)}
+                  className="text-2xl font-bold text-[var(--text)] hover:opacity-75 transition-opacity"
+                >
                   {link.name}
                 </motion.a>
               ))}
-              <motion.a href="#contact"
-                initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:links.length*0.06}}
-                onClick={()=>setIsOpen(false)}
-                className="mt-4 px-10 py-3.5 rounded-xl bg-indigo-600 text-white font-bold text-sm">
+              <motion.a
+                href="#contact"
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: links.length * 0.06, ease: LUX_EASE }}
+                onClick={() => setIsOpen(false)}
+                className="mt-4 px-8 py-3.5 rounded-xl bg-[var(--text)] text-[var(--bg)] font-bold text-sm"
+              >
                 {t("navbar.contact")}
               </motion.a>
             </div>

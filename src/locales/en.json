@@ -8,24 +8,69 @@
     "contact": "Contact Me"
   },
   "hero": {
+    "available": "Available for work",
     "hello": "Hello, I'm",
     "name": "Abdelrahman",
     "surname": "Elbahar",
     "role1": "Front-End Developer",
     "role2": "Team Leader",
     "role3": "Full-Stack Developer",
-    "description": "I combine a solid academic background in Information Systems with hands-on experience in building websites, managing student platforms, and delivering technical content. Passionate about creating innovative digital solutions and enhancing user experiences.",
-    "downloadCV": "Download CV"
+    "roles": [
+      "Front-End & UI Engineer",
+      "Full-Stack Web Developer",
+      "BIS Postgraduate Candidate",
+      "Tech Team Founder & Mentor"
+    ],
+    "description": "I bridge Business Information Systems with modern Full-Stack Web Engineering and 5+ years of ERP experience (Al-Ameen Soft & Odoo)—currently pursuing a Postgraduate Diploma in BIS at Capital University.",
+    "downloadCV": "Download CV",
+    "viewWork": "View Projects",
+    "statusTag": "Available for freelance & full-time work",
+    "cardCaption": "BIS Postgraduate · Capital Univ.",
+    "cardProjects": "4+ Live Platforms",
+    "whatsapp": "WhatsApp",
+    "scroll": "Scroll to explore"
   },
   "about": {
+    "tag": "About",
     "title": "About",
     "highlight": "Me",
-    "personalProfile": "Personal Profile",
-    "profileText": "As a Front-End Developer, I combine a solid academic background in Information Systems with hands-on experience in building websites, managing student platforms, and delivering technical content. I am eager to contribute to innovative projects, enhance user experiences, and continue improving my technical and creative capabilities. Passionate about learning, collaboration, and creating meaningful digital solutions.",
+    "personalProfile": "Who I Am",
+    "profileText": "I'm Abdelrahman Mohamed Elbahar, a Front-End & Full-Stack Developer from El-Fayoum, Egypt, currently advancing my graduate studies with a Postgraduate Diploma in Business Information Systems (BIS) at Capital University (formerly Helwan University).",
+    "profileText2": "Since 2021, I've combined software engineering with real-world business impact—building full-stack platforms powered by React, Node.js, Supabase, and Gemini AI (including aymansports.com and focuslasereg.com), bringing over 5 years of hands-on ERP experience with Al-Ameen Soft alongside Odoo ERP, founding El Manhag Team, and supporting BIS students as a Teaching Assistant at El-Abassia Higher Institute.",
     "born": "Born: 04 / 01 / 2003",
     "militaryStatus": "Military Status: Exempted",
-    "location": "El-Fayoum City, El-Fayoum",
+    "location": "El-Fayoum City, Egypt",
+    "eduBadge": "IS Graduate · BIS Diploma Candidate",
+    "highlights": [
+      { "value": "4+", "label": "Live Production Platforms" },
+      { "value": "5+", "label": "Years ERP (Al-Ameen Soft)" },
+      { "value": "2021", "label": "Web & Leadership Since" },
+      { "value": "BIS", "label": "Postgraduate @ Capital Univ." }
+    ],
+    "pillarsTitle": "How I Work",
+    "pillars": [
+      {
+        "title": "Front-End & Interface Craft",
+        "desc": "Responsive, multilingual (AR/EN) React & Tailwind interfaces tuned for speed, clarity, and effortless user flow."
+      },
+      {
+        "title": "Full-Stack & AI Integration",
+        "desc": "Production backends with Node.js, Express, Supabase, JWT/RBAC auth, REST APIs, and Google Gemini AI workflows."
+      },
+      {
+        "title": "BIS, ERP Systems & Leadership",
+        "desc": "5+ years hands-on experience with Al-Ameen Soft and Odoo ERP—translating business & accounting workflows into reliable digital systems."
+      }
+    ],
     "education": "Education",
+    "diploma": {
+      "status": "In Progress",
+      "degree": "Postgraduate Diploma in Business Information Systems (BIS)",
+      "university": "Capital University (formerly Helwan Univ.) – Faculty of Commerce & Business Administration",
+      "period": "2026 – Present  |  Currently Enrolled",
+      "point1": "Advancing graduate specialization in Business Information Systems, enterprise systems, and digital transformation.",
+      "point2": "Bridging business strategy and systems analysis with modern full-stack web engineering."
+    },
     "degree": "Bachelor's Degree in Information Systems",
     "university": "New Cairo Academy – Faculty of Computer Science",
     "grade": "Grade: Very Good  |  2021 – 2025",
@@ -34,49 +79,218 @@
     "eduPoint3": "Active member in multiple student clubs and extracurricular activities."
   },
   "skills": {
+    "tag": "Skills",
     "title": "My",
-    "highlight": "Skills",
-    "frontend": "Front-End Development",
-    "frontendSkills": "HTML / CSS / JavaScript / React / Tailwind / Bootstrap",
-    "tools": "Tools & Productivity",
-    "toolsSkills": "Git / GitHub / Supabase / Microsoft Office",
-    "soft": "Soft Skills",
-    "softSkills": "Project Management / Team Leadership / Public Speaking",
-    "aitools": "AI Tools",
-    "aitoolsSkills": "ChatGPT / Claude / Gemini / Prompt Engineering",
+    "highlight": "Capabilities",
+    "frontend": "Front-End & UI",
+    "frontendList": ["HTML5", "CSS3", "JavaScript", "React", "Tailwind CSS", "Bootstrap", "Responsive UI"],
+    "tools": "Back-End, DB & Tools",
+    "toolsList": ["Node.js", "Express.js", "Supabase", "SQL / MySQL", "REST APIs", "JWT / RBAC", "Git / GitHub"],
+    "soft": "Leadership & Strategy",
+    "softList": ["Project Management", "Team Leadership", "Technical Mentoring", "Public Speaking", "Systems Analysis"],
+    "aitools": "AI & Productivity",
+    "aitoolsList": ["Gemini AI API", "ChatGPT", "Claude", "Prompt Engineering", "Microsoft Office"],
+    "erpTitle": "ERP & Enterprise Systems",
+    "erpBadge": "5+ Years Experience",
+    "erpItems": [
+      { "name": "Al-Ameen Soft ERP", "exp": "5+ Years Hands-on" },
+      { "name": "Odoo ERP", "exp": "Business Workflows" }
+    ],
+    "erpTags": ["Accounting & Invoicing", "Inventory Management", "Sales & Operations", "Business Reporting"],
     "languages": "Languages",
-    "langArabic": "Arabic – Native",
-    "langEnglish": "English – Intermediate",
-    "certifications": "Trainings & Certifications"
+    "langArabic": "Arabic",
+    "langArabicLevel": "Native",
+    "langEnglish": "English",
+    "langEnglishLevel": "Intermediate",
+    "certifications": "Trainings & Certifications",
+    "viewCertificate": "View Certificate",
+    "certTypes": {
+      "Diploma": "Diploma",
+      "Training": "Training",
+      "Course": "Course"
+    },
+    "certItems": [
+      {
+        "title": "Front-End Development Diploma",
+        "issuer": "Route Academy",
+        "type": "Diploma",
+        "desc": "HTML, CSS, JavaScript & modern web practices."
+      },
+      {
+        "title": "Front-End Development Training",
+        "issuer": "Bdaya Team",
+        "type": "Training",
+        "desc": "HTML & CSS fundamentals in student activity projects."
+      },
+      {
+        "title": "SQL & MySQL",
+        "issuer": "Unihance",
+        "type": "Course",
+        "desc": "Database design, queries, and data manipulation."
+      },
+      {
+        "title": "Digital Marketing Fundamentals",
+        "issuer": "Google – Maharat",
+        "type": "Course",
+        "desc": "SEO, SEM, social media & digital strategy."
+      },
+      {
+        "title": "C++ Programming",
+        "issuer": "Unihance",
+        "type": "Course",
+        "desc": "C++ fundamentals, problem-solving and OOP."
+      }
+    ]
   },
   "projects": {
+    "tag": "Selected Work",
     "title": "Featured",
     "highlight": "Projects",
-    "viewProject": "View Project",
-    "viewCode": "View Code"
+    "viewProject": "Visit Live Site",
+    "viewCode": "View Code",
+    "items": [
+      {
+        "id": "ayman",
+        "title": "Ayman Sports Agency",
+        "role": "Full-Stack Developer",
+        "desc": "FIFA-licensed football agency platform (aymansports.com). Built with Node.js, Express.js, Supabase, JWT/RBAC, and Google Gemini AI for player scouting analysis, trials booking, team camps, and four-language UX.",
+        "tags": ["Full Stack", "Node.js", "Supabase", "Gemini AI", "4 Languages"]
+      },
+      {
+        "id": "focus",
+        "title": "Focus Laser Platform",
+        "role": "Frontend Developer",
+        "desc": "Official industrial laser & fiber machinery platform (focuslasereg.com). Dynamic product catalog, quote & support dashboard, brand-aligned UI, and speed optimization for faster load times.",
+        "tags": ["HTML/CSS", "JavaScript", "Performance", "Bootstrap"]
+      },
+      {
+        "id": "sanhour",
+        "title": "Senhour El-Baharaya",
+        "role": "Co-Founder & Lead Front-End",
+        "desc": "Comprehensive local services platform for Senhour village — uniting news, shops, craftsmen, and medical assistance behind a secure multi-role access system.",
+        "tags": ["React", "Tailwind CSS", "Role-Based Access"]
+      },
+      {
+        "id": "elmanhag",
+        "title": "El Manhag Team Platform",
+        "role": "Founder & Team Leader",
+        "desc": "Centralized educational platform serving Business Information Systems (BIS) students with structured lectures, concise summaries, and revision sessions.",
+        "tags": ["Leadership", "Web Platform", "BIS Education"]
+      }
+    ]
   },
   "experience": {
+    "tag": "Experience",
     "title": "Work",
     "highlight": "Experience",
-    "extracurricular": "Extracurricular"
+    "workSection": "Work Experience",
+    "extracurricular": "Extracurricular & Leadership",
+    "items": [
+      {
+        "title": "Full-Stack Developer",
+        "company": "Ayman Sports Agency (aymansports.com)",
+        "period": "06/2026 – Present",
+        "location": "Cairo, Egypt",
+        "points": [
+          "Developed a full-stack FIFA-licensed sports agency platform for player scouting, trials booking, and team camps using Node.js, Express.js, and Supabase.",
+          "Implemented RESTful APIs with JWT authentication, role-based access control (RBAC), and admin workflows.",
+          "Integrated Google Gemini AI for intelligent player analysis and launched multilingual support (EN / AR / FR / ES)."
+        ]
+      },
+      {
+        "title": "Co-Founder & Front-End Developer",
+        "company": "Senhour El-Baharaya Website",
+        "period": "01/2022 – Present",
+        "location": "Fayoum",
+        "points": [
+          "Designed and developed a community services platform covering local news, shops, craftsmen, and medical assistance.",
+          "Built a secure user system with distinct roles: Admin, Moderator, and User."
+        ]
+      },
+      {
+        "title": "Founder & Team Leader",
+        "company": "El Manhag Team",
+        "period": "11/2021 – Present",
+        "location": "Cairo",
+        "points": [
+          "Founded and led a student initiative producing structured educational content for Business Information Systems (BIS) students.",
+          "Developed and managed the team's official platform to centralize lectures, summaries, and updates."
+        ]
+      },
+      {
+        "title": "Frontend Developer",
+        "company": "Focus Laser Website (focuslasereg.com)",
+        "period": "01/2026 – 03/2026",
+        "location": "Cairo",
+        "points": [
+          "Developed the official website for Focus Laser using HTML, CSS, and JavaScript.",
+          "Translated business requirements into functional web pages aligned with brand identity while optimizing loading speed."
+        ]
+      },
+      {
+        "title": "Teaching Assistant (BIS)",
+        "company": "El-Abassia Higher Institute",
+        "period": "05/2026",
+        "location": "Cairo, Egypt",
+        "points": [
+          "Delivered introductory sessions in Programming Fundamentals and supported BIS students.",
+          "Assisted faculty during examination periods, supervising halls and ensuring smooth regulatory compliance."
+        ]
+      },
+      {
+        "title": "ERP Systems Specialist",
+        "company": "Al-Ameen Soft (5+ Years) & Odoo ERP",
+        "period": "5+ Years Experience",
+        "location": "Egypt",
+        "points": [
+          "Over 5 years of hands-on experience working on Al-Ameen Soft ERP for business operations, accounting workflows, invoicing, and inventory control.",
+          "Practical experience working with Odoo ERP modules and aligning enterprise workflows with Business Information Systems (BIS) standards."
+        ]
+      }
+    ],
+    "activities": [
+      {
+        "title": "Team Leader",
+        "org": "El Manhag Team",
+        "period": "09/2023 – 09/2025",
+        "desc": "Led programming & IT skill sessions (HTML, CSS). Supervised team members, prepared tasks, and mentored BIS students."
+      },
+      {
+        "title": "Project Leader",
+        "org": "Enactus New Cairo Academy",
+        "period": "01/2023 – 09/2024",
+        "desc": "Developed and managed project plans, execution timelines, and student team initiatives."
+      },
+      {
+        "title": "Member – ET5 Team",
+        "org": "IEEE New Cairo Academy",
+        "period": "",
+        "desc": "Organized programming workshops and attended PR technical sessions (presentation, public speaking, formal writing)."
+      }
+    ]
   },
   "contact": {
+    "tag": "Contact",
     "title": "Get In",
     "highlight": "Touch",
-    "name": "Name",
-    "email": "Email",
-    "message": "Message",
-    "send": "Send Message",
-    "sending": "Sending...",
-    "success": "Message sent successfully!",
-    "error": "Failed to send message. Please try again.",
-    "infoTitle": "Contact Information",
     "infoText": "Feel free to reach out to me for any questions or opportunities. I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.",
-    "location": "El-Fayoum City, Egypt",
-    "availability": "Available for freelance work"
+    "fastestResponse": "Fastest Response",
+    "chatWhatsapp": "Chat on WhatsApp",
+    "replyTime": "Usually replies within a few hours",
+    "startChat": "Start Chat",
+    "labels": {
+      "email": "Email",
+      "phone": "Phone",
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "website": "Website"
+    },
+    "availability": "Available for freelance & full-time work"
   },
   "footer": {
     "copyright": "© 2026 Abdelrahman Elbahar. All rights reserved.",
-    "designedBy": "Designed & Built with"
+    "designedBy": "Designed & Built with",
+    "author": "Abdelrahman",
+    "backToTop": "Back to top"
   }
 }
